@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+
+CONFIG="$HOME/.config/claude/CLAUDE.md"
+
+if [ ! -f "$CONFIG" ]; then
+  echo "CLAUDE.md not found at $CONFIG"
+  exit 1
+fi
+
+PROMPT="$*"
+
+claude "$(cat $CONFIG)
+
+$PROMPT"
